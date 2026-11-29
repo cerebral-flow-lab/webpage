@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+
+const topics = (await getCollection("research")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const rendered = await Promise.all(
+  topics.map(async (topic) => ({
+    topic,
+    Content: (await render(topic)).Content,
+  })),
+);
+---
+
+<Base
+  title="Research"
+  description="Research topics of the team of Franca Schmid"
+>
+  <h1 class="page-title">Research</h1>
+  <div class="space-y-16 py-8 sm:space-y-24 sm:py-12">
+    {rendered.map(({ topic, Content }, index) => (
+      <section class="grid items-center gap-6 md:grid-cols-2 md:gap-16">
+        <Image
+          src={topic.data.image}
+          alt={topic.data.imageAlt}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 48rem) 36rem, 100vw"
+          class:list={["h-auto w-full", index % 2 === 1 && "md:order-2"]}
+        />
+        <div>
+          <h2 class="mb-4 text-2xl sm:text-3xl">{topic.data.title}</h2>
+          <div class="prose-text">
+            <Content />
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

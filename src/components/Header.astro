@@ -1,0 +1,36 @@
+---
+import { nav, site } from "../data/site";
+import { url } from "../lib/url";
+
+const current = Astro.url.pathname;
+---
+
+<header class="px-4 py-6 sm:px-8 sm:py-8">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-baseline gap-x-8 gap-y-3">
+    <a href={url("/")} class="text-lg font-semibold sm:text-xl">
+      {site.title}
+    </a>
+    <nav aria-label="Main">
+      <ul class="flex flex-wrap gap-x-5 gap-y-1 text-[0.95em]">
+        {nav.map((item) => {
+          const href = url(item.path);
+          const isCurrent = current === href;
+          return (
+            <li>
+              <a
+                href={href}
+                aria-current={isCurrent ? "page" : undefined}
+                class:list={[
+                  "hover:text-accent underline-offset-4 hover:underline",
+                  isCurrent && "underline",
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</header>

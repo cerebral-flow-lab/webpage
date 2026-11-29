@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../lib/url";
+---
+
+<Base title="Page not found">
+  <div class="prose-text max-w-3xl space-y-4 py-16">
+    <h1 class="text-3xl">Page not found</h1>
+    <p>
+      This address does not exist (any more).{" "}
+      <a href={url("/")}>Go to the home page.</a>
+    </p>
+  </div>
+</Base>

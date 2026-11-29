@@ -1,0 +1,122 @@
+# Publications, newest year first. Entries keep the order of this file.
+# Fields: id, year, title, authors; optional note (after the title),
+# status (after the authors), venue, doi (shown), url (link when not doi.org).
+- id: malescot-2026
+  year: 2026
+  title: Modality-specific neurovascular coupling via layer-segregated arteriole networks.
+  authors: A Malescot, MR Malheiros-Lima, L Zana, MC Bennett, E Martineau F Schmid, RL Rungta
+  status: (accepted in Science)
+- id: schmid-2026-pnas
+  year: 2026
+  title: "The way of life: The network challenge of blood flow in the brain (Commentary)."
+  authors: F Schmid
+  venue: PNAS
+  doi: 10.1073/pnas.2537961123
+  url: https://www.pnas.org/doi/10.1073/pnas.2537961123
+- id: mironova-2026
+  year: 2026
+  title: "Blood Pressure Regulates Functional Coupling of L-Type Ca<sup>2+</sup> Channels: Reimaging the Foundation of Cerebral Blood Flow Control."
+  authors: GY Mironova, M MA Baudel, C Lambride, SR Kharche, DA Steven, J Lau, KW MacDougall, M Boulton, F Schmid, MF Navedo, DG Welsh
+  venue: bioRxiv
+  doi: 10.64898/2026.03.02.708544v1
+  url: https://www.biorxiv.org/content/10.64898/2026.03.02.708544v1
+- id: hennel-2026
+  year: 2026
+  title: Evaluation of the diffusion time dependence of the IVIM effect based on realistic capillary flow simulations.
+  authors: F Hennel, MF Lopez, F Schmid
+  venue: MAGMA
+  doi: 10.1007/s10334-026-01382-3
+- id: lambride-2025
+  year: 2025
+  title: Loss of Cerebral Autoregulation After Stroke Drives Abnormal Perfusion Patterns.
+  authors: C Lambride, M El Amki, S Wegener, F Schmid
+  venue: bioRxiv 2025
+  doi: 10.1101/2025.10.03.680208
+  url: https://www.biorxiv.org/content/10.1101/2025.10.03.680208v1
+- id: stamenkovic-2025
+  year: 2025
+  title: Impaired capillary-venous drainage contributes to gliosis and demyelination in white matter during aging.
+  authors: S Stamenkovic, F Schmid, G Gurler, F Abolmaali, NA Weitermann, KT Takasaki, SK Bonney, MJ Sosa, HC Bennet, Y Kim, J Waters, AY Shih
+  venue: Nature Neuroscience
+  doi: 10.1038/s41593-025-02023-z
+- id: binder-2024
+  year: 2024
+  title: Leptomeningeal collaterals regulate reperfusion in ischemic stroke.
+  authors: NF Binder, M El Amki, C Glück, W Middleham, AM Reuss, A Bertolo, P Thurner, T Deffieux, C Lambride, R Epp, HL Handelsmann, P Baumgartner, C Orset, P Bethge, Z Kulcsar, A Aguzzi, M Tanter, F Schmid, D Vivien, MT Wyss, A Luft, M Weller, B Weber, S Wegener
+  venue: Neuron
+  doi: 10.1016/j.neuron.2024.01.031
+- id: epp-2023-plos
+  year: 2023
+  title: The role of leptomeningeal collaterals in redistributing blood flow during stroke.
+  authors: R Epp, C Glück, NF Binder, M El Amki, B Weber, S Wegener, P Jenny, F Schmid
+  venue: PLOS Computational Biology
+  doi: 10.1371/journal.pcbi.1011496
+- id: epp-2023-jcp
+  year: 2023
+  title: Fast convergence strategy for ambiguous inverse problems based on hierarchical regularization.
+  authors: R Epp, F Schmid, P Jenny
+  venue: Journal of Computational Physics
+  doi: 10.1016/j.jcp.2023.112264
+- id: berthiaume-2022
+  year: 2022
+  title: Pericyte remodeling is deficient in the aged brain and contributes to impaired capillary flow and structure.
+  authors: AA Berthiaume, F Schmid, S Stamenkovic, V Coelho-Santos, CD Nielson, B Weber, MW Majesky, AY Shih
+  venue: Nature Communications
+  doi: 10.1038/s41467-022-33464-w
+  url: https://www.nature.com/articles/s41467-022-33464-w
+- id: weber-2022
+  year: 2022
+  title: A FACED lift for cerebral blood flow imaging
+  note: (Commentary).
+  authors: B Weber and F Schmid
+  venue: PNAS
+  doi: 10.1073/pnas.2207474119
+- id: epp-2022
+  year: 2022
+  title: Hierarchical regularization of solution ambiguity in underdetermined inverse and optimization problems.
+  authors: R Epp, F Schmid, P Jenny
+  venue: "Journal of Computational Physics: X"
+  doi: 10.1016/j.jcpx.2022.100105
+- id: schmid-2021
+  year: 2021
+  title: The severity of microstrokes depends on local vascular topology and baseline perfusion.
+  authors: F Schmid, G Conti, P Jenny, B Weber
+  venue: eLife
+  doi: 10.7554/eLife.60208
+- id: van-2021
+  year: 2021
+  title: Simulation of intravoxel incoherent perfusion signal using a realistic capillary network of a mouse brain.
+  authors: VP Van, F Schmid, G Spinner, S Kozerke, C Federau
+  venue: NMR in Biomedicine
+  doi: 10.1002/nbm.4528
+- id: epp-2020
+  year: 2020
+  title: Predicting vessel diameter changes to up-regulate biphasic blood flow during activation in realistic microvascular networks.
+  authors: R Epp, F Schmid, B Weber, P Jenny
+  venue: Frontiers in Physiology
+  doi: 10.3389/fphys.2020.566303
+- id: schmid-2019-plos
+  year: 2019
+  title: Red blood cells stabilize flow in brain microvascular networks.
+  authors: F Schmid, M Barrett, D Obrist, B Weber and P Jenny
+  venue: PLOS Computational Biology
+  doi: 10.1371/journal.pcbi.1007231
+- id: schmid-2019-neuroimage
+  year: 2019
+  title: Vascular density and distribution in neocortex
+  note: (Review Paper).
+  authors: F Schmid, M Barrett, P Jenny and B Weber
+  venue: Neuroimage
+  doi: 10.1016/j.neuroimage.2017.06.046
+- id: schmid-2017
+  year: 2017
+  title: Depth-dependent flow and pressure characteristics in cortical microvascular networks.
+  authors: F Schmid, PS Tsai, D Kleinfeld, P Jenny, B Weber
+  venue: PLOS Computational Biology
+  doi: 10.1371/journal.pcbi.1005392
+- id: schmid-2015
+  year: 2015
+  title: The impact of capillary dilation on the distribution of red blood cells in artificial networks.
+  authors: F Schmid, J Reichold, B Weber, P Jenny
+  venue: Am J Physiol Heart and Circ Physiol
+  doi: 10.1152/ajpheart.00335.2014

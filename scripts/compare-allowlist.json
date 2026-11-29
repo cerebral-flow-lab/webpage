@@ -1,0 +1,9 @@
+{
+  "contact": [
+    {
+      "kind": "missing",
+      "text": "Mail Link Twitter GitHub LinkedIn",
+      "why": "Screen-reader names of the WordPress icon links; the new icons carry them as aria-label, which is not page text."
+    }
+  ]
+}

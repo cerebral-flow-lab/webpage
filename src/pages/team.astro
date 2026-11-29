@@ -1,0 +1,92 @@
+---
+import { Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+
+const members = (await getCollection("team")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const rendered = await Promise.all(
+  members.map(async (member) => ({
+    member,
+    Content: (await render(member)).Content,
+  })),
+);
+const former = (await getCollection("former")).sort(
+  (a, b) => a.data.position - b.data.position,
+);
+---
+
+<Base
+  title="Team"
+  description="The team of Franca Schmid at the University of Bern"
+>
+  <h1 class="page-title">Team</h1>
+  <div class="grid gap-x-12 gap-y-12 py-8 sm:py-12 md:grid-cols-2">
+    {rendered.map(({ member, Content }) => {
+      const data = member.data;
+      return (
+        <section class="flex gap-5 sm:gap-6">
+          <Image
+            src={data.photo}
+            alt={`Portrait of ${data.name}`}
+            width={320}
+            height={320}
+            fit="cover"
+            class="aspect-square h-auto w-28 shrink-0 self-start object-cover sm:w-40"
+          />
+          <div class="prose-text">
+            <h2 class="mb-2 text-xl sm:text-2xl">{data.name}</h2>
+            {/* One expression, so no stray spaces appear between the parts. */}
+            <p>
+              {[
+                data.position,
+                data.affiliation ? ", " : "",
+                data.affiliationUrl ? (
+                  <a href={data.affiliationUrl}>{data.affiliation}</a>
+                ) : (
+                  (data.affiliation ?? "")
+                ),
+                data.period ? <br /> : "",
+                data.period ?? "",
+              ]}
+            </p>
+            {data.focus && (
+              <p>
+                Focus: <em>{data.focus}</em>
+              </p>
+            )}
+            <Content />
+          </div>
+        </section>
+      );
+    })}
+  </div>
+
+  <section class="max-w-3xl pb-6">
+    <h2 class="mb-6 text-2xl sm:text-3xl">Former</h2>
+    <dl class="prose-text grid gap-x-8 gap-y-3 sm:grid-cols-[11rem_1fr]">
+      {former.map((person) => {
+        const data = person.data;
+        return (
+          <>
+            <dt class="text-muted">{data.period}</dt>
+            <dd class="mb-2 sm:mb-0">
+              {data.name} ({data.details}).
+              {data.project && [
+                " Project: ",
+                <a
+                  href={data.project.url}
+                  class="italic"
+                  set:text={data.project.title}
+                />,
+                ".",
+              ]}
+              {data.note && <> {data.note}</>}
+            </dd>
+          </>
+        );
+      })}
+    </dl>
+  </section>
+</Base>

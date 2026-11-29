@@ -1,0 +1,37 @@
+---
+import SocialLinks from "../components/SocialLinks.astro";
+import {
+  academicProfiles,
+  address,
+  contactLinks,
+  email,
+} from "../data/contact";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Contact" description="How to reach Franca Schmid">
+  <h1 class="page-title">Contact</h1>
+  <div class="prose-text max-w-3xl space-y-4 py-8 sm:py-12">
+    <h2 class="text-2xl sm:text-3xl">Get in Touch</h2>
+    <p>
+      {academicProfiles.map((profile, index) => (
+        <>
+          {index > 0 && <br />}
+          <a href={profile.href}>{profile.label}</a>
+        </>
+      ))}
+    </p>
+    <SocialLinks links={contactLinks} />
+    <p>
+      <a href={`mailto:${email}`}>{email}</a>
+    </p>
+    <p>
+      {address.map((line, index) => (
+        <>
+          {index > 0 && <br />}
+          {line}
+        </>
+      ))}
+    </p>
+  </div>
+</Base>
