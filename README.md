@@ -1,8 +1,13 @@
 # webpage
 
-Source of [franca-schmid.com](https://franca-schmid.com/): a static site built with
+Source of [franca-schmid.com](https://franca-schmid.com/), the website of Franca Schmid's
+research group, in the GitHub organisation
+[cerebral-flow-lab](https://github.com/cerebral-flow-lab). A static site built with
 [Astro](https://astro.build/) and Tailwind CSS. A change reaches the site only through a
 merged pull request.
+
+Before working on it, read [AGENTS.md](AGENTS.md): rules, conventions and the definition
+of done.
 
 ## Set up once
 
@@ -42,4 +47,7 @@ text goes into `scripts/compare-allowlist.json`, with the reason.
 A missing or misspelled field in a content file fails the build with a message naming the
 file, so a broken entry never reaches the site.
 
-Icons: [Font Awesome Free](https://fontawesome.com), licensed [CC BY 4.0](https://fontawesome.com/license/free).
+## Licence
+
+All rights reserved, see [LICENSE](LICENSE). Icons: [Font Awesome Free](https://fontawesome.com),
+licensed [CC BY 4.0](https://fontawesome.com/license/free).

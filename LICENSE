@@ -1,0 +1,11 @@
+Copyright (c) 2026 Franca Schmid. All rights reserved.
+
+The text, images and code in this repository may not be copied, changed or
+published elsewhere without written permission. The repository is public so
+that the website at https://franca-schmid.com/ can be built and published
+from it; that does not grant any licence.
+
+Exceptions:
+- The icons come from Font Awesome Free (https://fontawesome.com),
+  licensed under CC BY 4.0 (https://fontawesome.com/license/free).
+- Packages installed through pnpm keep their own licences.

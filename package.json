@@ -1,6 +1,13 @@
 {
   "name": "franca-schmid-website",
   "private": true,
+  "license": "UNLICENSED",
+  "homepage": "https://franca-schmid.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cerebral-flow-lab/webpage.git"
+  },
+  "author": "cerebral-flow-lab (https://github.com/cerebral-flow-lab)",
   "type": "module",
   "packageManager": "pnpm@12.18.0",
   "engines": {
