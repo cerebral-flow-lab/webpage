@@ -1,5 +1,6 @@
 ---
 import type { ProfileLink } from "../data/contact";
+import { externalAttrs } from "../lib/links";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -10,14 +11,15 @@ interface Props {
 const { links, class: className = "" } = Astro.props;
 ---
 
-<ul class:list={["flex flex-wrap gap-4", className]}>
+<ul class:list={["flex flex-wrap gap-3", className]}>
   {links.map((link) => (
     <li>
       <a
         href={link.href}
-        class="text-accent hover:text-ink block p-1 transition-colors"
+        class="text-ink block p-1 transition-opacity hover:opacity-60"
         aria-label={link.label}
         title={link.label}
+        {...externalAttrs(link.href)}
       >
         <Icon name={link.icon} />
       </a>

@@ -1,5 +1,5 @@
 ---
-name: Girogia Barra
+name: Giorgia Barra
 order: 7
 photo: ./giorgia-barra.jpg
 position: External PhD Student

@@ -2,6 +2,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+import rehypeExternalLinks from "./src/lib/rehype-external-links.mjs";
 
 // The site's real address. Pages name it as their canonical URL, also on a preview.
 const SITE = "https://franca-schmid.com";
@@ -15,6 +16,10 @@ export default defineConfig({
     format: "directory",
   },
   integrations: [sitemap()],
+  markdown: {
+    // Links that leave the site open in a new tab.
+    rehypePlugins: [rehypeExternalLinks],
+  },
   vite: {
     plugins: [tailwindcss()],
   },

@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import config from "../astro.config.mjs";
-import { extractLinks } from "./lib/text.mjs";
+import { externalLinksWithoutNewTab, extractLinks } from "./lib/text.mjs";
 
 const DIST = new URL("../dist/", import.meta.url).pathname;
 const BASE = (config.base ?? "/").replace(/\/+$/, "");
@@ -63,6 +63,9 @@ for (const file of pages) {
       problems.push(`${page}: still mentions ${pattern}`);
     }
   }
+  for (const href of externalLinksWithoutNewTab(html)) {
+    problems.push(`${page}: external link does not open in a new tab ${href}`);
+  }
   for (const link of extractLinks(html)) {
     if (/^(https?:|mailto:|tel:|data:)/i.test(link) || link.startsWith("//")) {
       continue;
@@ -88,5 +91,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 console.log(
-  `Link check passed: ${pages.length} pages, no broken internal links, no WordPress addresses.`,
+  `Link check passed: ${pages.length} pages, no broken internal links, no WordPress addresses, external links open in a new tab.`,
 );

@@ -41,3 +41,5 @@ text goes into `scripts/compare-allowlist.json`, with the reason.
 
 A missing or misspelled field in a content file fails the build with a message naming the
 file, so a broken entry never reaches the site.
+
+Icons: [Font Awesome Free](https://fontawesome.com), licensed [CC BY 4.0](https://fontawesome.com/license/free).

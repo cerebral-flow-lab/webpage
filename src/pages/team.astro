@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
 import Base from "../layouts/Base.astro";
+import { externalAttrs } from "../lib/links";
 
 const members = (await getCollection("team")).sort(
   (a, b) => a.data.order - b.data.order,
@@ -22,28 +23,32 @@ const former = (await getCollection("former")).sort(
   description="The team of Franca Schmid at the University of Bern"
 >
   <h1 class="page-title">Team</h1>
-  <div class="grid gap-x-12 gap-y-12 py-8 sm:py-12 md:grid-cols-2">
+  <div class="grid gap-x-8 gap-y-16 py-12 sm:py-20 lg:grid-cols-2 lg:gap-y-20">
     {rendered.map(({ member, Content }) => {
       const data = member.data;
       return (
-        <section class="flex gap-5 sm:gap-6">
+        <section class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-5 sm:grid-cols-2 sm:gap-8">
           <Image
             src={data.photo}
             alt={`Portrait of ${data.name}`}
-            width={320}
-            height={320}
+            width={640}
+            height={640}
             fit="cover"
-            class="aspect-square h-auto w-28 shrink-0 self-start object-cover sm:w-40"
+            class="aspect-square h-auto w-full object-cover"
           />
           <div class="prose-text">
-            <h2 class="mb-2 text-xl sm:text-2xl">{data.name}</h2>
+            <h2 class="mb-3 text-xl sm:text-3xl">{data.name}</h2>
             {/* One expression, so no stray spaces appear between the parts. */}
             <p>
               {[
                 data.position,
                 data.affiliation ? ", " : "",
                 data.affiliationUrl ? (
-                  <a href={data.affiliationUrl}>{data.affiliation}</a>
+                  <a
+                    href={data.affiliationUrl}
+                    {...externalAttrs(data.affiliationUrl)}
+                    set:text={data.affiliation}
+                  />
                 ) : (
                   (data.affiliation ?? "")
                 ),
@@ -67,21 +72,22 @@ const former = (await getCollection("former")).sort(
     })}
   </div>
 
-  <section class="max-w-3xl pb-6">
-    <h2 class="mb-6 text-2xl sm:text-3xl">Former</h2>
-    <dl class="prose-text grid gap-x-8 gap-y-3 sm:grid-cols-[11rem_1fr]">
+  <section class="pt-8 pb-6 sm:pt-16">
+    <h2 class="mb-8 text-3xl sm:mb-10 sm:text-5xl">Former</h2>
+    <dl class="prose-text grid gap-x-8 sm:grid-cols-[minmax(10rem,22%)_1fr]">
       {former.map((person) => {
         const data = person.data;
         return (
           <>
-            <dt class="text-muted">{data.period}</dt>
-            <dd class="mb-2 sm:mb-0">
+            <dt>{data.period}</dt>
+            <dd class="mb-6 sm:mb-8">
               {data.name} ({data.details}).
               {data.project && [
                 " Project: ",
                 <a
                   href={data.project.url}
                   class="italic"
+                  {...externalAttrs(data.project.url)}
                   set:text={data.project.title}
                 />,
                 ".",

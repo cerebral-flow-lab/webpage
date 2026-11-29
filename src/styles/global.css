@@ -42,7 +42,7 @@
 @layer components {
   /* The large page name at the top of each page except the home page. */
   .page-title {
-    margin-top: 1.5rem;
+    margin-top: 2rem;
     font-size: clamp(2.5rem, 2rem + 2.5vw, 3.8rem);
     font-weight: 600;
     line-height: 1.1;
@@ -58,7 +58,7 @@
   }
 
   .prose-text a:hover {
-    color: var(--color-accent);
+    text-decoration: none;
   }
 
   /* CV: the period in the left column, the entry beside it. */

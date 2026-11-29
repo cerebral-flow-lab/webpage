@@ -1,9 +1,33 @@
 {
+  "team": [
+    {
+      "kind": "missing",
+      "text": "Girogia",
+      "why": "Typo on the live site; the name is Giorgia Barra (confirmed 2026-11-29)."
+    },
+    {
+      "kind": "added",
+      "text": "Giorgia",
+      "why": "Typo on the live site; the name is Giorgia Barra (confirmed 2026-11-29)."
+    }
+  ],
   "contact": [
     {
       "kind": "missing",
       "text": "Mail Link Twitter GitHub LinkedIn",
       "why": "Screen-reader names of the WordPress icon links; the new icons carry them as aria-label, which is not page text."
+    }
+  ],
+  "cv": [
+    {
+      "kind": "missing",
+      "text": "Wegner",
+      "why": "Typo on the live site; the name is Susanne Wegener (confirmed 2026-11-29)."
+    },
+    {
+      "kind": "added",
+      "text": "Wegener",
+      "why": "Typo on the live site; the name is Susanne Wegener (confirmed 2026-11-29)."
     }
   ]
 }

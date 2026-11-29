@@ -141,3 +141,13 @@ export function extractLinks(html) {
   }
   return links;
 }
+
+/** External links (http or https) that do not open in a new tab. */
+export function externalLinksWithoutNewTab(html) {
+  const root = parse(html);
+  return root
+    .querySelectorAll("a[href]")
+    .filter((anchor) => /^https?:\/\//i.test(anchor.getAttribute("href")))
+    .filter((anchor) => anchor.getAttribute("target") !== "_blank")
+    .map((anchor) => anchor.getAttribute("href"));
+}

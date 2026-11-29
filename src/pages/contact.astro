@@ -7,31 +7,37 @@ import {
   email,
 } from "../data/contact";
 import Base from "../layouts/Base.astro";
+import { externalAttrs } from "../lib/links";
 ---
 
 <Base title="Contact" description="How to reach Franca Schmid">
   <h1 class="page-title">Contact</h1>
-  <div class="prose-text max-w-3xl space-y-4 py-8 sm:py-12">
-    <h2 class="text-2xl sm:text-3xl">Get in Touch</h2>
-    <p>
-      {academicProfiles.map((profile, index) => (
-        <>
-          {index > 0 && <br />}
-          <a href={profile.href}>{profile.label}</a>
-        </>
-      ))}
-    </p>
-    <SocialLinks links={contactLinks} />
-    <p>
-      <a href={`mailto:${email}`}>{email}</a>
-    </p>
-    <p>
-      {address.map((line, index) => (
-        <>
-          {index > 0 && <br />}
-          {line}
-        </>
-      ))}
-    </p>
+  <!-- A tinted band across the full width of the window, as on the old site. -->
+  <div slot="full-width" class="bg-tint mt-12 sm:mt-20">
+    <div class="mx-auto grid max-w-[77rem] gap-8 px-4 py-14 sm:px-8 sm:py-24 md:grid-cols-2 md:gap-16">
+      <h2 class="text-3xl sm:text-5xl">Get in Touch</h2>
+      <div class="prose-text space-y-6">
+        <p>
+          {academicProfiles.map((profile, index) => (
+            <>
+              {index > 0 && <br />}
+              <a href={profile.href} {...externalAttrs(profile.href)}>
+                {profile.label}
+              </a>
+            </>
+          ))}
+        </p>
+        <SocialLinks links={contactLinks} class="-ml-1" />
+        <p>{email}</p>
+        <p>
+          {address.map((line, index) => (
+            <>
+              {index > 0 && <br />}
+              {line}
+            </>
+          ))}
+        </p>
+      </div>
+    </div>
   </div>
 </Base>

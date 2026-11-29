@@ -76,10 +76,12 @@ const shareImageUrl = new URL(shareImage.src, Astro.url);
       Skip to content
     </a>
     <Header />
-    <main id="main" class="w-full flex-1 px-4 sm:px-8">
-      <div class="mx-auto max-w-6xl">
+    <main id="main" class="w-full flex-1">
+      <div class="mx-auto max-w-[77rem] px-4 sm:px-8">
         <slot />
       </div>
+      <!-- Sections that span the full window width, such as the band on Contact. -->
+      <slot name="full-width" />
     </main>
     <Footer />
   </body>

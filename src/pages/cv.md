@@ -74,7 +74,7 @@ Title: Vascular mural cells: key players for the brain’s energy supply – in 
 **Hartmann Müller – Stiftung**, University of Zurich, Switzerland\
 0.5-year research project. Salaries (CHF 30’300)\
 Title: _Leptomeningeal collaterals during stroke – quantitative insights from blood flow modeling in whole brain vascular networks._\
-Joint application with Prof. Susanne Wegner, University Hospital Zurich, Switzerland
+Joint application with Prof. Susanne Wegener, University Hospital Zurich, Switzerland
 
 ### 07/2024 – 12/2024
 

@@ -1,4 +1,4 @@
-export type IconName = "mail" | "link" | "x" | "github" | "linkedin";
+export type IconName = "mail" | "link" | "twitter" | "github" | "linkedin";
 
 export interface ProfileLink {
   label: string;
@@ -31,7 +31,7 @@ const mail: ProfileLink = {
 const twitter: ProfileLink = {
   label: "Twitter",
   href: "https://twitter.com/franca_schmid",
-  icon: "x",
+  icon: "twitter",
 };
 const github: ProfileLink = {
   label: "GitHub",

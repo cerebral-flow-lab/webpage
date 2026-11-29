@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   diffWords,
+  externalLinksWithoutNewTab,
   extractLinks,
   mainText,
   normaliseWords,
@@ -83,5 +84,12 @@ describe("extractLinks", () => {
       "/a-1.webp",
       "/a-2.webp",
     ]);
+  });
+});
+
+describe("externalLinksWithoutNewTab", () => {
+  it("lists external links without target=_blank", () => {
+    const html = `<a href="https://a.org" target="_blank">A</a><a href="https://b.org">B</a><a href="/team/">T</a><a href="mailto:x@y.ch">M</a>`;
+    expect(externalLinksWithoutNewTab(html)).toEqual(["https://b.org"]);
   });
 });

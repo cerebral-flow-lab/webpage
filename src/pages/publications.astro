@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
+import { externalAttrs } from "../lib/links";
 import {
   groupByYear,
   publicationHref,
@@ -41,7 +42,15 @@ const years = groupByYear(entries);
                   entry.status ? ` ${entry.status}` : "",
                   entry.venue ? `. ${entry.venue}` : "",
                   entry.doi ? ". doi: " : "",
-                  entry.doi ? <a href={href} set:text={entry.doi} /> : "",
+                  entry.doi && href ? (
+                    <a
+                      href={href}
+                      {...externalAttrs(href)}
+                      set:text={entry.doi}
+                    />
+                  ) : (
+                    ""
+                  ),
                 ]}
               </li>
             );
