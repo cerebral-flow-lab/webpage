@@ -1,6 +1,10 @@
 #!/bin/sh
-# Refuses a commit when gitleaks finds a secret in the staged changes.
-# Enable once per clone: git config core.hooksPath .githooks
+# Secret scan before every commit: gitleaks reads the staged changes and the
+# commit stops if it finds a key or token. The repository is public, so a
+# secret that gets pushed cannot be taken back.
+#
+# Git only uses this folder after `git config core.hooksPath .githooks`,
+# which each clone needs once.
 set -e
 if ! command -v gitleaks >/dev/null 2>&1; then
   echo "pre-commit: gitleaks is not installed (brew install gitleaks); commit refused." >&2
