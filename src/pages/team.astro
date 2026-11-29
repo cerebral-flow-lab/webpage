@@ -53,7 +53,11 @@ const former = (await getCollection("former")).sort(
             </p>
             {data.focus && (
               <p>
-                Focus: <em>{data.focus}</em>
+                {[
+                  "Focus: ",
+                  <em set:text={data.focus} />,
+                  data.focus.endsWith(".") ? "" : ".",
+                ]}
               </p>
             )}
             <Content />

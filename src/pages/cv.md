@@ -21,7 +21,7 @@ Medical Faculty, University of Bern, Switzerland
 
 **PhD in Mechanical Engineering**,\
 Institute of Fluid Dynamics, ETH Zurich, Switzerland\
-Thesis: _[Cerebral blood flow modeling with discrete tracking of red blood cells - analyzing microvascular networks and their perfusion](https://doi.org/10.3929/ethz-b-000199362)._\
+Thesis: _[Cerebral blood flow modeling with discrete tracking of red blood cells – analyzing microvascular networks and their perfusion](https://doi.org/10.3929/ethz-b-000199362)._\
 Supervisor: Prof. Patrick Jenny, Defense date: June 15, 2017
 
 ### 10/2006 – 07/2012
@@ -31,7 +31,7 @@ University of Stuttgart, Germany
 
 ## Employment history
 
-### 07/2022 - present
+### 07/2022 – present
 
 **Senior Research Assistant | SNF Ambizione Fellow**\
 ARTORG Center for Biomedical Engineering Research, University of Bern, Switzerland
@@ -71,7 +71,7 @@ Title: Vascular mural cells: key players for the brain’s energy supply – in 
 
 ### 07/2022 – 06/2026
 
-**Hartmann Müller - Stiftung**, University of Zurich, Switzerland\
+**Hartmann Müller – Stiftung**, University of Zurich, Switzerland\
 0.5-year research project. Salaries (CHF 30’300)\
 Title: _Leptomeningeal collaterals during stroke – quantitative insights from blood flow modeling in whole brain vascular networks._\
 Joint application with Prof. Susanne Wegner, University Hospital Zurich, Switzerland
