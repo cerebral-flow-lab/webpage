@@ -33,9 +33,11 @@ const twitter: ProfileLink = {
   href: "https://twitter.com/franca_schmid",
   icon: "twitter",
 };
+// The group's GitHub organisation. The microBlooM repository is linked from the
+// Research page.
 const github: ProfileLink = {
-  label: "GitHub",
-  href: "https://github.com/Franculino/microBlooM",
+  label: "GitHub: cerebral-flow-lab",
+  href: "https://github.com/cerebral-flow-lab",
   icon: "github",
 };
 
