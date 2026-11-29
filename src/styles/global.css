@@ -61,6 +61,21 @@
     text-decoration: none;
   }
 
+  /* Imprint and Privacy: plain sections. */
+  .legal h2 {
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+  }
+
+  .legal h2:first-child {
+    margin-top: 0;
+  }
+
+  .legal p + p {
+    margin-top: 0.75rem;
+  }
+
   /* CV: the period in the left column, the entry beside it. */
   .cv h2 {
     margin-top: 2.5rem;

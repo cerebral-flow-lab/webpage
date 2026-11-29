@@ -32,17 +32,18 @@ text goes into `scripts/compare-allowlist.json`, with the reason.
 
 ## Where the content lives
 
-| Page         | File                            | Typical change                             |
-| ------------ | ------------------------------- | ------------------------------------------ |
-| Home         | `src/pages/index.astro`         | intro text; image in `src/assets/home/`    |
-| Research     | `src/content/research/*.md`     | one file per topic, its image beside it    |
-| Team         | `src/content/team/*.md`         | one file per person, photo beside it       |
-| Former team  | `src/content/former.yaml`       | move a person here when they leave         |
-| Publications | `src/content/publications.yaml` | add a paper at the top of its year         |
-| Contact      | `src/data/contact.ts`           | address, profile links, footer icons       |
-| CV           | `src/pages/cv.md`               | a `### period` line and the entry below it |
-| Menu, footer | `src/data/site.ts`              | menu items, footer line                    |
-| Settings     | `astro.config.mjs`              | rarely changed                             |
+| Page             | File                                                 | Typical change                                               |
+| ---------------- | ---------------------------------------------------- | ------------------------------------------------------------ |
+| Home             | `src/pages/index.astro`                              | intro text; image in `src/assets/home/`                      |
+| Research         | `src/content/research/*.md`                          | one file per topic, its image beside it                      |
+| Team             | `src/content/team/*.md`                              | one file per person, photo beside it                         |
+| Former team      | `src/content/former.yaml`                            | move a person here when they leave                           |
+| Publications     | `src/content/publications.yaml`                      | add a paper at the top of its year                           |
+| Contact          | `src/data/contact.ts`                                | address, profile links, footer icons                         |
+| CV               | `src/pages/cv.md`                                    | a `### period` line and the entry below it                   |
+| Menu, footer     | `src/data/site.ts`                                   | menu items, footer line                                      |
+| Imprint, Privacy | `src/pages/imprint.astro`, `src/pages/privacy.astro` | legal text; name and address come from `src/data/contact.ts` |
+| Settings         | `astro.config.mjs`                                   | rarely changed                                               |
 
 A missing or misspelled field in a content file fails the build with a message naming the
 file, so a broken entry never reaches the site.

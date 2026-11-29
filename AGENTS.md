@@ -14,7 +14,8 @@ server, no database, no tracking and nothing loaded from other servers at runtim
 
 Until the move from WordPress.com is finished, the live address still serves the old
 WordPress site. The new site must keep its page addresses: `/`, `/research/`, `/team/`,
-`/publications/`, `/contact/`, `/cv/`, each with the slash at the end.
+`/publications/`, `/contact/`, `/cv/`, each with the slash at the end. Two pages are new: `/imprint/` and `/privacy/`, linked from the footer; their text
+needs the owner's approval before the switch.
 
 ## Rules that matter most
 
