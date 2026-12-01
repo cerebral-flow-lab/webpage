@@ -1,8 +1,24 @@
 # Former team members, newest first. Shown on the Team page under "Former".
+- id: anna-gerg
+  period: 07/2026 – 01/2027
+  name: Anna Gerg
+  details: B.Sc, Master Thesis, TU Wien
 - id: nicolas-mueller
-  period: 02/2026 – 05/2026
+  period: 02/2026 – 01/2027
   name: Nicolas Müller
+  details: B.Sc, Semester & Master Thesis, ETH Zurich
+- id: erwin-haemmerli
+  period: 09/2026 – 11/2026
+  name: Erwin Hämmerli
   details: B.Sc, Semester Thesis, ETH Zurich
+- id: letizia-greco
+  period: 03/2026 – 08/2026
+  name: Letizia Greco
+  details: B.Sc., Master Thesis, Politecnico di Torino
+- id: yassine-frani
+  period: 03/2026 – 08/2026
+  name: Yassine Frani
+  details: B.Sc., Master Thesis, Université Grenoble Alpes
 - id: dominic-campbell-pitt
   period: 12/2025 – 05/2026
   name: Dominic Campbell-Pitt
