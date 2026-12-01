@@ -1,9 +1,14 @@
 // Checks the built site in dist/: every internal link and image points to a
-// file that exists, and nothing points back to the old WordPress site.
+// file that exists, nothing points back to the old WordPress site, and no link
+// is glued to the word before it.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import config from "../astro.config.mjs";
-import { externalLinksWithoutNewTab, extractLinks } from "./lib/text.mjs";
+import {
+  externalLinksWithoutNewTab,
+  extractLinks,
+  linksWithoutSpaceBefore,
+} from "./lib/text.mjs";
 
 const DIST = new URL("../dist/", import.meta.url).pathname;
 const BASE = (config.base ?? "/").replace(/\/+$/, "");
@@ -62,6 +67,11 @@ for (const file of pages) {
     if (pattern.test(html)) {
       problems.push(`${page}: still mentions ${pattern}`);
     }
+  }
+  for (const before of linksWithoutSpaceBefore(html)) {
+    problems.push(
+      `${page}: link glued to the text before it, after "${before}"`,
+    );
   }
   for (const href of externalLinksWithoutNewTab(html)) {
     problems.push(`${page}: external link does not open in a new tab ${href}`);

@@ -21,7 +21,8 @@ export default defineConfig({
   build: {
     format: "directory",
   },
-  integrations: [sitemap()],
+  // No sitemap on a preview build: its addresses would point to franca-schmid.com.
+  integrations: process.env.SITE_PREVIEW === "true" ? [] : [sitemap()],
   markdown: {
     // Links that leave the site open in a new tab.
     rehypePlugins: [rehypeExternalLinks],
