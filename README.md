@@ -9,6 +9,25 @@ merged pull request.
 Before working on it, read [AGENTS.md](AGENTS.md): rules, conventions and the definition
 of done.
 
+## Look at the site on your own computer
+
+For checking a change before it goes online. You only look, so you need no GitHub account
+or developer tools beyond Node.js.
+
+1. Install Node.js 22 or newer: the LTS installer from https://nodejs.org/.
+2. Get the files: on https://github.com/cerebral-flow-lab/webpage, pick the branch to
+   check in the branch menu at the top left, then **Code → Download ZIP**, and unpack the
+   ZIP file.
+3. Open a terminal in the unpacked folder. On macOS, right-click the folder in Finder and
+   choose **Services → New Terminal at Folder**; if that entry is missing, open Terminal,
+   type `cd` and a space, drag the folder into the window and press Return. On Windows,
+   right-click the folder and choose **Open in Terminal**.
+4. Run `npx --yes pnpm install` once. It downloads what the site needs into the folder.
+5. Run `npx pnpm dev` and open http://localhost:4321 in the browser. The terminal must
+   stay open while you look. Press Ctrl+C in it to stop.
+
+To check a newer state, download the ZIP again and repeat steps 3 to 5.
+
 ## Set up once
 
 - Node 22.12 or newer (`.nvmrc`) and pnpm (`brew install pnpm`)
