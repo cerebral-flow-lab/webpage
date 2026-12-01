@@ -24,7 +24,8 @@ needs the owner's approval before the switch.
   still be found.
 - **Never commit to `main`.** Work on a branch and open a pull request; a merge to `main`
   is what publishes.
-- **No secrets, ever.** The site needs none. The pre-commit hook runs gitleaks.
+- **No secrets, ever.** The site needs none. The git hooks run gitleaks and
+  detect-secrets before each commit and push; CI scans the full history.
 - **Images only from the site.** The WordPress backup outside this repository holds the
   old export and the whole media library. Only images that a page shows may be copied
   into the repository.
@@ -43,15 +44,15 @@ needs the owner's approval before the switch.
 
 ## Set up
 
-| Needs    | Version              | How                        |
-| -------- | -------------------- | -------------------------- |
-| Node     | 22.12 or newer       | `.nvmrc`; `nvm install 22` |
-| pnpm     | see `packageManager` | `brew install pnpm`        |
-| gitleaks | recent               | `brew install gitleaks`    |
+| Needs      | Version              | How                        |
+| ---------- | -------------------- | -------------------------- |
+| Node       | 22.12 or newer       | `.nvmrc`; `nvm install 22` |
+| pnpm       | see `packageManager` | `brew install pnpm`        |
+| pre-commit | recent               | `brew install pre-commit`  |
 
 ```sh
 pnpm install
-git config core.hooksPath .githooks   # once per clone; turns on the secret scan
+pnpm hooks                            # once per clone; installs the git hooks
 pnpm verify                           # proves the setup works
 ```
 
@@ -59,14 +60,16 @@ New dependencies need a reason: each one adds to what a public site depends on.
 
 ## Commands
 
-| Command        | What it does                                         |
-| -------------- | ---------------------------------------------------- |
-| `pnpm dev`     | dev server at http://localhost:4321, reloads on save |
-| `pnpm build`   | static build into `dist/`                            |
-| `pnpm preview` | serves `dist/` as Pages will                         |
-| `pnpm test`    | unit tests (Vitest)                                  |
-| `pnpm format`  | Prettier over all files                              |
-| `pnpm verify`  | the full gate, see below                             |
+| Command            | What it does                                         |
+| ------------------ | ---------------------------------------------------- |
+| `pnpm dev`         | dev server at http://localhost:4321, reloads on save |
+| `pnpm build`       | static build into `dist/`                            |
+| `pnpm preview`     | serves `dist/` as Pages will                         |
+| `pnpm test`        | unit tests (Vitest)                                  |
+| `pnpm format`      | Prettier over all files                              |
+| `pnpm verify`      | the full gate, see below                             |
+| `pnpm hooks`       | installs the git hooks, once per clone               |
+| `pnpm check:hooks` | runs the git hooks over every file, as CI does       |
 
 ## How the code is organised
 
@@ -79,7 +82,13 @@ New dependencies need a reason: each one adds to what a public site depends on.
 - `src/lib/`: small helpers with unit tests beside them.
 - `scripts/`: the link check, the comparison with the live site and the check of the
   published pages after a deployment.
-- `.github/workflows/`: `verify.yml` runs `pnpm verify` on pull requests; `deploy.yml`
+- `.pre-commit-config.yaml`, `scripts/git-hooks/`: the git hooks, taken from the
+  starting set in ps-ops. Before a commit: secrets, credential files, home paths, file
+  hygiene, no commit on `main`. On the message: no AI attribution, no emoji. Before a
+  push: gitleaks over the unpushed commits, and no push to `main`.
+- `.github/workflows/`: `verify.yml` runs `pnpm verify`, the git hooks over every file
+  and gitleaks over the full history on pull requests; `pr-description.yml` refuses AI
+  attribution in a pull request description; `deploy.yml`
   publishes `main` on GitHub Pages. Until the domain switch it builds a preview under
   `/webpage/` with `SITE_BASE` and `SITE_PREVIEW`, which adds `noindex` to every page.
 
@@ -95,7 +104,7 @@ Conventions in the code:
 
 ## Definition of done
 
-`pnpm verify` passes. It runs, in order: type check, unit tests, Prettier check, build,
+`pnpm verify` and `pnpm check:hooks` pass. `pnpm verify` runs, in order: type check, unit tests, Prettier check, build,
 link check (no broken internal link, no WordPress address, external links in a new tab)
 and the word-by-word comparison with the live site. Without network, set
 `COMPARE_LIVE=skip`.

@@ -23,6 +23,8 @@
     "test": "vitest run",
     "check:links": "node scripts/check-links.mjs",
     "compare:live": "node scripts/compare-live.mjs",
+    "hooks": "pre-commit install && install -m 755 scripts/git-hooks/pre-push-main-guard \"$(git rev-parse --git-path hooks)/pre-push.legacy\"",
+    "check:hooks": "SKIP=no-commit-to-branch pre-commit run --all-files",
     "verify": "pnpm run check && pnpm run test && pnpm run format:check && pnpm run build && pnpm run check:links && pnpm run compare:live"
   },
   "dependencies": {

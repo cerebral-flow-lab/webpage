@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Refuses a push that would change or delete main on the remote (docs/decisions.md, P).
+# `make hooks` installs it as .git/hooks/pre-push.legacy; pre-commit's own pre-push
+# hook runs it first and hands it git's full list of refs. Reading that list itself
+# matters: pre-commit checks only the first ref of a push, and runs no hook at all
+# when the pushed commits are already on the remote, as in `git push origin feature:main`.
+# The person can still push main on purpose by skipping hooks; the push-guard plugin
+# refuses that to Claude Code. It guards against mistakes, not a determined agent.
+set -euo pipefail
+
+PROTECTED_REF="refs/heads/main"
+remote_name="${1:-remote}"
+refused=false
+
+# Each line from git: <local ref> <local sha> <remote ref> <remote sha>.
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+  if [[ "$remote_ref" == "$PROTECTED_REF" ]]; then
+    refused=true
+  fi
+done
+
+if [[ "$refused" == true ]]; then
+  echo "Push to main on $remote_name refused: push a branch and merge it through a pull request." >&2
+  exit 1
+fi
