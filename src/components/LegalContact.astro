@@ -1,18 +1,16 @@
 ---
-// Name, postal address and e-mail of the person responsible for the site,
-// shared by the Imprint and Privacy pages.
-import { address, email } from "../data/contact";
+// Name, town and e-mail of the person responsible for the site, shared by the
+// Imprint and Privacy pages. No street address, at the owner's wish
+// (2026-12-01); the e-mail is the contact channel. The postal address stays on
+// the Contact page.
+import { email } from "../data/contact";
 import { site } from "../data/site";
 ---
 
 <p>
   {site.title}
-  {address.map((line) => (
-    <>
-      <br />
-      {line}
-    </>
-  ))}
+  <br />
+  Bern, Switzerland
   <br />
   E-mail: <a href={`mailto:${email}`}>{email}</a>
 </p>
