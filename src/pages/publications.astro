@@ -1,0 +1,62 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { externalAttrs } from "../lib/links";
+import {
+  groupByYear,
+  publicationHref,
+  splitAuthors,
+} from "../lib/publications";
+
+const OWN_NAME = "F Schmid";
+
+const entries = (await getCollection("publications"))
+  .map((entry) => entry.data)
+  .sort((a, b) => a.position - b.position);
+const years = groupByYear(entries);
+---
+
+<Base title="Publications" description="Publications of Franca Schmid">
+  <h1 class="page-title">Publications</h1>
+  <div class="max-w-4xl space-y-8 py-8 sm:py-12">
+    {years.map((group) => (
+      <section>
+        <h2 class="mb-3 text-xl">{group.year}</h2>
+        <ul class="prose-text list-disc space-y-3 pl-5">
+          {group.items.map((entry) => {
+            const href = publicationHref(entry);
+            return (
+              <li>
+                {/* One expression, so no stray spaces appear between the parts. */}
+                {[
+                  <em set:html={entry.title} />,
+                  entry.note ? ` ${entry.note}` : "",
+                  " ",
+                  ...splitAuthors(entry.authors, OWN_NAME).map((part) =>
+                    part.highlight ? (
+                      <strong set:text={part.text} />
+                    ) : (
+                      part.text
+                    ),
+                  ),
+                  entry.status ? ` ${entry.status}` : "",
+                  entry.venue ? `. ${entry.venue}` : "",
+                  entry.doi ? ". doi: " : "",
+                  entry.doi && href ? (
+                    <a
+                      href={href}
+                      {...externalAttrs(href)}
+                      set:text={entry.doi}
+                    />
+                  ) : (
+                    ""
+                  ),
+                ]}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

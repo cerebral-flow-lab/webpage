@@ -1,0 +1,55 @@
+---
+import LegalContact from "../components/LegalContact.astro";
+import Base from "../layouts/Base.astro";
+import { url } from "../lib/url";
+---
+
+<Base title="Imprint" description="Imprint of franca-schmid.com">
+  <h1 class="page-title">Imprint</h1>
+  <div class="prose-text legal max-w-3xl py-12 sm:py-16">
+    <h2>Responsible for this website</h2>
+    <LegalContact />
+
+    <h2>Disclaimer</h2>
+    <p>
+      The content of this website is prepared with care. Still, no guarantee is
+      given that it is correct, complete or up to date.
+    </p>
+    <p>
+      Links to other websites lead outside this website. Their content is the
+      responsibility of their operators; no liability is accepted for it.
+      Following such a link is at the visitor’s own risk.
+    </p>
+
+    <h2>Copyright</h2>
+    <p>
+      Texts, images and other content of this website belong to Franca Schmid or
+      to the rights holders named with them, and are protected by Swiss
+      copyright law. Copying, changing or publishing them elsewhere beyond what
+      the law allows needs written permission.
+    </p>
+    <p>
+      Icons:{" "}
+      <a
+        href="https://fontawesome.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Font Awesome Free
+      </a>
+      , licensed under
+      <a
+        href="https://fontawesome.com/license/free"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        CC BY 4.0
+      </a>
+      .
+    </p>
+
+    <p>
+      <a href={url("/privacy/")}>Privacy</a>
+    </p>
+  </div>
+</Base>

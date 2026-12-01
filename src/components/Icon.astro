@@ -1,0 +1,42 @@
+---
+// Icons from Font Awesome Free (https://fontawesome.com), licensed CC BY 4.0
+// (https://fontawesome.com/license/free). The paths are read at build time.
+import {
+  faGithub,
+  faLinkedin,
+  faTwitter,
+} from "@fortawesome/free-brands-svg-icons";
+import { faEnvelope } from "@fortawesome/free-regular-svg-icons";
+import { faLink } from "@fortawesome/free-solid-svg-icons";
+import type { IconDefinition } from "@fortawesome/free-brands-svg-icons";
+import type { IconName } from "../data/contact";
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className = "size-6" } = Astro.props;
+
+const icons: Record<IconName, IconDefinition> = {
+  mail: faEnvelope,
+  link: faLink,
+  twitter: faTwitter,
+  github: faGithub,
+  linkedin: faLinkedin,
+};
+
+const [width, height, , , pathData] = icons[name].icon;
+const paths = Array.isArray(pathData) ? pathData : [pathData];
+---
+
+<svg
+  class={className}
+  viewBox={`0 0 ${width} ${height}`}
+  fill="currentColor"
+  aria-hidden="true"
+>
+  {paths.map((d) => (
+    <path d={d} />
+  ))}
+</svg>

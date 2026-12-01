@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import mainImage from "../assets/home/main.png";
+import { site } from "../data/site";
+import { url } from "../lib/url";
+---
+
+<Base>
+  <h1 class="sr-only">{site.title}</h1>
+  <figure class="py-6 sm:py-10">
+    <Image
+      src={mainImage}
+      alt="Three renderings of the vascular network of a whole mouse brain"
+      widths={[640, 1024, 1600, 2362]}
+      sizes="(min-width: 77rem) 77rem, 100vw"
+      loading="eager"
+      class="h-auto w-full"
+    />
+    <figcaption class="text-muted mt-2 text-right text-sm">
+      Lambride, 2026
+    </figcaption>
+  </figure>
+
+  <div class="prose-text pb-6">
+    <p>
+      The goal of my team is to develop numerical models for biological flows
+      and transport that go beyond what is accessible to biomedical imaging. Our
+      methodological developments build on classical numerical methods, which we
+      extend and refine to adequately describe the biological system of
+      interest.
+    </p>
+    <p>
+      The main focus of our work is on transport mechanisms relevant to the
+      brain’s energy supply. Within this context, we aim to identify topological
+      characteristics of the vasculature that enable a robust and versatile
+      blood supply. Furthermore, we investigate the impact of microvascular
+      alterations common to neurodegenerative disorders, such as dementia and
+      Alzheimer’s disease. A key principle of our work is to maintain a close
+      connection to in vivo experiments and, whenever possible, to directly
+      incorporate in vivo data.
+    </p>
+    <p>
+      Our research contributes to deepening our basic understanding of brain
+      homeostasis. Moreover, it provides novel insights relevant to early
+      diagnosis and treatment of common neurodegenerative disorders.
+    </p>
+    <p>
+      <a href={url("/research/")}>Find out more.</a>
+    </p>
+  </div>
+</Base>

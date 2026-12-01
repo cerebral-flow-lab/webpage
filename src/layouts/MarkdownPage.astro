@@ -1,0 +1,22 @@
+---
+import Base from "./Base.astro";
+
+// Layout for pages written in Markdown, such as src/pages/cv.md.
+interface Props {
+  frontmatter: {
+    title: string;
+    description?: string;
+    /** Extra CSS class on the content, such as "cv" for the two-column CV layout. */
+    contentClass?: string;
+  };
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <h1 class="page-title">{frontmatter.title}</h1>
+  <div class:list={["max-w-4xl py-8 sm:py-12", frontmatter.contentClass]}>
+    <slot />
+  </div>
+</Base>

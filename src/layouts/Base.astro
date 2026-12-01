@@ -1,0 +1,94 @@
+---
+import { getImage } from "astro:assets";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { site } from "../data/site";
+import homeImage from "../assets/home/main.png";
+import icon from "../assets/icon.png";
+import "../styles/global.css";
+
+interface Props {
+  /** Page name; the browser tab shows "<title> – Franca Schmid". Leave out on the home page. */
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.tagline } = Astro.props;
+const fullTitle = title
+  ? `${title} – ${site.title}`
+  : `${site.title} – ${site.tagline}`;
+
+// The canonical address is always franca-schmid.com, also on a preview build,
+// so search engines never list a preview as a second copy.
+const pathWithoutBase = Astro.url.pathname.slice(
+  import.meta.env.BASE_URL.replace(/\/$/, "").length,
+);
+const canonical = new URL(pathWithoutBase, Astro.site);
+
+// A preview build (SITE_PREVIEW=true, set by the deploy workflow) asks search
+// engines not to list it. A robots.txt would not help: the preview lives under
+// /webpage/, and search engines read robots.txt only at the top of a domain.
+const isPreview = process.env.SITE_PREVIEW === "true";
+
+const favicon = await getImage({
+  src: icon,
+  width: 64,
+  height: 64,
+  format: "png",
+});
+const touchIcon = await getImage({
+  src: icon,
+  width: 180,
+  height: 180,
+  format: "png",
+});
+const shareImage = await getImage({
+  src: homeImage,
+  width: 1200,
+  format: "jpg",
+  quality: 80,
+});
+const shareImageUrl = new URL(shareImage.src, Astro.url);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={favicon.src} />
+    <link rel="apple-touch-icon" href={touchIcon.src} />
+    <link
+      rel="sitemap"
+      href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/sitemap-index.xml`}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.title} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-white focus:px-3 focus:py-2"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main id="main" class="w-full flex-1">
+      <div class="mx-auto max-w-[77rem] px-4 sm:px-8">
+        <slot />
+      </div>
+      <!-- Sections that span the full window width, such as the band on Contact. -->
+      <slot name="full-width" />
+    </main>
+    <Footer />
+  </body>
+</html>
