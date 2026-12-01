@@ -30,7 +30,7 @@ To check a newer state, download the ZIP again and repeat steps 3 to 5.
 
 ## Set up once
 
-- Node 22.12 or newer (`.nvmrc`) and pnpm (`brew install pnpm`)
+- Node 24 (`.nvmrc`) and pnpm (`brew install pnpm`)
 - `pnpm install`
 - pre-commit (`brew install pre-commit`), then `pnpm hooks`: the git hooks scan for secrets
   before each commit and push, check commit messages and refuse pushes to `main`

@@ -39,3 +39,7 @@ updates:
     groups:
       packages:
         patterns: ["*"]
+    ignore:
+      # astro check does not support TypeScript 7 yet; lift this once it does.
+      - dependency-name: typescript
+        versions: [">=7"]
