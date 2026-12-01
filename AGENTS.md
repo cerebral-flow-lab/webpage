@@ -79,7 +79,8 @@ New dependencies need a reason: each one adds to what a public site depends on.
 - `src/data/`: site title, menu, contact details and profile links.
 - `src/components/`, `src/layouts/`: header, footer, icons and the page frame.
 - `src/lib/`: small helpers with unit tests beside them.
-- `scripts/`: the link check and the check of the published pages after a deployment.
+- `scripts/`: the link check, the check of the published pages after a deployment, and
+  `diagrams.mjs`, which draws the README's SVGs into `docs/assets/`.
   `compare-live.mjs` compared the build with the WordPress site during the move; it is
   no longer part of `pnpm verify`, as the live site is now this build.
 - `.pre-commit-config.yaml`, `scripts/git-hooks/`: the git hooks, taken from the

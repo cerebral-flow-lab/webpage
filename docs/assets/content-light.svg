@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="288" viewBox="0 0 1200 288" role="img" aria-label="Where the content lives: pages, content files and site data are built by Astro into plain HTML in dist/">
+<defs><marker id="a-opt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7b1fa2"/></marker><marker id="a-ops" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1a73e8"/></marker><marker id="a-guard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#188038"/></marker><marker id="a-steer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b06000"/></marker><marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f6368"/></marker></defs>
+<rect x="0.5" y="0.5" width="1199" height="287" rx="12" fill="#ffffff" stroke="#dadce0"/>
+<rect x="20" y="20" width="254" height="182" rx="12" fill="#f3e8fd" stroke="#7b1fa2"/>
+<text x="38" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#7b1fa2" text-anchor="start" letter-spacing="0.6" xml:space="preserve">1 · PAGES</text>
+<text x="38" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#202124" text-anchor="start" xml:space="preserve">index.astro</text>
+<text x="38" y="104" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#202124" text-anchor="start" xml:space="preserve">cv.md</text>
+<text x="38" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#202124" text-anchor="start" xml:space="preserve">imprint · privacy</text>
+<text x="38" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#202124" text-anchor="start" xml:space="preserve">contact · team</text>
+<text x="38" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5f6368" text-anchor="start" xml:space="preserve">src/pages/</text>
+<path d="M278 111 H318" fill="none" stroke="#7b1fa2" stroke-width="1.6" marker-end="url(#a-opt)"/>
+<rect x="322" y="20" width="254" height="182" rx="12" fill="#e8f0fe" stroke="#1a73e8"/>
+<text x="340" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1a73e8" text-anchor="start" letter-spacing="0.6" xml:space="preserve">2 · CONTENT</text>
+<text x="340" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#202124" text-anchor="start" xml:space="preserve">research/*.md</text>
+<text x="340" y="104" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#202124" text-anchor="start" xml:space="preserve">team/*.md</text>
+<text x="340" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#202124" text-anchor="start" xml:space="preserve">former.yaml</text>
+<text x="340" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#202124" text-anchor="start" xml:space="preserve">publications.yaml</text>
+<text x="340" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5f6368" text-anchor="start" xml:space="preserve">src/content/ · checked by schema</text>
+<path d="M580 111 H620" fill="none" stroke="#1a73e8" stroke-width="1.6" marker-end="url(#a-ops)"/>
+<rect x="624" y="20" width="254" height="182" rx="12" fill="#e6f4ea" stroke="#188038"/>
+<text x="642" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#188038" text-anchor="start" letter-spacing="0.6" xml:space="preserve">3 · DATA AND FRAME</text>
+<text x="642" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#202124" text-anchor="start" xml:space="preserve">site.ts · contact.ts</text>
+<text x="642" y="104" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#202124" text-anchor="start" xml:space="preserve">layouts/ · components/</text>
+<text x="642" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#202124" text-anchor="start" xml:space="preserve">styles/global.css</text>
+<text x="642" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#202124" text-anchor="start" xml:space="preserve">lib/url.ts</text>
+<text x="642" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5f6368" text-anchor="start" xml:space="preserve">src/data/ and friends</text>
+<path d="M882 111 H922" fill="none" stroke="#188038" stroke-width="1.6" marker-end="url(#a-guard)"/>
+<rect x="926" y="20" width="254" height="182" rx="12" fill="#fef7e0" stroke="#b06000"/>
+<text x="944" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#b06000" text-anchor="start" letter-spacing="0.6" xml:space="preserve">4 · BUILD</text>
+<text x="944" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#202124" text-anchor="start" xml:space="preserve">astro build</text>
+<text x="944" y="104" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#202124" text-anchor="start" xml:space="preserve">dist/*.html</text>
+<text x="944" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#202124" text-anchor="start" xml:space="preserve">sitemap · robots.txt</text>
+<text x="944" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#202124" text-anchor="start" xml:space="preserve">no server, no tracking</text>
+<text x="944" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5f6368" text-anchor="start" xml:space="preserve">pnpm build</text>
+<rect x="20" y="222" width="1160" height="46" rx="12" fill="#f8f9fa" stroke="#dadce0"/>
+<text x="38" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#188038" text-anchor="start" letter-spacing="0.6" xml:space="preserve">5 · RULES</text>
+<text x="170" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5f6368" text-anchor="start" xml:space="preserve">a missing field fails the build · internal links through url() · external links open in a new tab</text>
+</svg>

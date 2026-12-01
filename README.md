@@ -1,4 +1,12 @@
-# webpage
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+  <img src="docs/assets/banner-light.svg" alt="franca-schmid.com: the website of Franca Schmid's research group, a static Astro site published on GitHub Pages">
+</picture>
+
+[![deploy](https://github.com/cerebral-flow-lab/webpage/actions/workflows/deploy.yml/badge.svg)](https://github.com/cerebral-flow-lab/webpage/actions/workflows/deploy.yml)
+[![verify](https://github.com/cerebral-flow-lab/webpage/actions/workflows/verify.yml/badge.svg)](https://github.com/cerebral-flow-lab/webpage/actions/workflows/verify.yml)
+[![pre-commit](https://img.shields.io/badge/pre--commit-on-0E0E10?style=flat&logo=pre-commit&logoColor=white)](.pre-commit-config.yaml)
+[![gitleaks](https://img.shields.io/badge/gitleaks-commit,_push,_CI-0E0E10?style=flat)](.github/workflows/verify.yml)
 
 Source of [franca-schmid.com](https://franca-schmid.com/), the website of Franca Schmid's
 research group, in the GitHub organisation
@@ -14,7 +22,7 @@ of done.
 For checking a change before it goes online. You only look, so you need no GitHub account
 or developer tools beyond Node.js.
 
-1. Install Node.js 22 or newer: the LTS installer from https://nodejs.org/.
+1. Install Node.js 24: the LTS installer from https://nodejs.org/.
 2. Get the files: on https://github.com/cerebral-flow-lab/webpage, pick the branch to
    check in the branch menu at the top left, then **Code → Download ZIP**, and unpack the
    ZIP file.
@@ -50,7 +58,14 @@ To check a newer state, download the ZIP again and repeat steps 3 to 5.
 
 ## How a change goes online
 
-Three GitHub Actions workflows in `.github/workflows/`:
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/release-dark.svg">
+  <img src="docs/assets/release-light.svg" alt="How a change goes online: edit on a branch, open a pull request with checks and an approval, squash-merge to main, which builds, publishes and checks the site">
+</picture>
+
+Every change goes through a pull request. `main` accepts only squash merges of pull
+requests that pass the checks, are up to date and have Franca Schmid's approval. Three
+GitHub Actions workflows in `.github/workflows/`:
 
 - `verify.yml` runs `pnpm verify`, the git hooks over every file and gitleaks over the
   full history on every pull request.
@@ -65,21 +80,32 @@ every page).
 
 ## Where the content lives
 
-| Page             | File                                                 | Typical change                                               |
-| ---------------- | ---------------------------------------------------- | ------------------------------------------------------------ |
-| Home             | `src/pages/index.astro`                              | intro text; image in `src/assets/home/`                      |
-| Research         | `src/content/research/*.md`                          | one file per topic, its image beside it                      |
-| Team             | `src/content/team/*.md`                              | one file per person, photo beside it                         |
-| Former team      | `src/content/former.yaml`                            | move a person here when they leave                           |
-| Publications     | `src/content/publications.yaml`                      | add a paper at the top of its year                           |
-| Contact          | `src/data/contact.ts`                                | address, profile links, footer icons                         |
-| CV               | `src/pages/cv.md`                                    | a `### period` line and the entry below it                   |
-| Menu, footer     | `src/data/site.ts`                                   | menu items, footer line                                      |
-| Imprint, Privacy | `src/pages/imprint.astro`, `src/pages/privacy.astro` | legal text; name and address come from `src/data/contact.ts` |
-| Settings         | `astro.config.mjs`                                   | rarely changed                                               |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/content-dark.svg">
+  <img src="docs/assets/content-light.svg" alt="Where the content lives: pages, content files and site data are built by Astro into plain HTML in dist/">
+</picture>
+
+| Page             | File                                                 | Typical change                                                             |
+| ---------------- | ---------------------------------------------------- | -------------------------------------------------------------------------- |
+| Home             | `src/pages/index.astro`                              | intro text; image in `src/assets/home/`                                    |
+| Research         | `src/content/research/*.md`                          | one file per topic, its image beside it                                    |
+| Team             | `src/content/team/*.md`                              | one file per person, photo beside it                                       |
+| Former team      | `src/content/former.yaml`                            | move a person here when they leave                                         |
+| Publications     | `src/content/publications.yaml`                      | add a paper at the top of its year                                         |
+| Contact          | `src/data/contact.ts`                                | address, profile links, footer icons                                       |
+| CV               | `src/pages/cv.md`                                    | a `### period` line and the entry below it                                 |
+| Menu, footer     | `src/data/site.ts`                                   | menu items, footer line                                                    |
+| Imprint, Privacy | `src/pages/imprint.astro`, `src/pages/privacy.astro` | legal text; name, town and e-mail from `src/components/LegalContact.astro` |
+| Settings         | `astro.config.mjs`                                   | rarely changed                                                             |
 
 A missing or misspelled field in a content file fails the build with a message naming the
 file, so a broken entry never reaches the site.
+
+## Diagrams
+
+The banner and the two diagrams above are SVG files in `docs/assets/`, one for light and
+one for dark mode, drawn by `scripts/diagrams.mjs`. After changing a diagram, run
+`node scripts/diagrams.mjs`; `pnpm test` fails while the committed files are stale.
 
 ## Licence
 
