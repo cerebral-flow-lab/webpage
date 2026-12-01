@@ -25,6 +25,11 @@ const pathWithoutBase = Astro.url.pathname.slice(
 );
 const canonical = new URL(pathWithoutBase, Astro.site);
 
+// A preview build (SITE_PREVIEW=true, set by the deploy workflow) asks search
+// engines not to list it. A robots.txt would not help: the preview lives under
+// /webpage/, and search engines read robots.txt only at the top of a domain.
+const isPreview = process.env.SITE_PREVIEW === "true";
+
 const favicon = await getImage({
   src: icon,
   width: 64,
@@ -53,6 +58,7 @@ const shareImageUrl = new URL(shareImage.src, Astro.url);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href={favicon.src} />
     <link rel="apple-touch-icon" href={touchIcon.src} />
