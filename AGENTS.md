@@ -43,11 +43,11 @@ pages were added: `/imprint/` and `/privacy/`, linked from the footer.
 
 ## Set up
 
-| Needs      | Version              | How                        |
-| ---------- | -------------------- | -------------------------- |
-| Node       | 22.12 or newer       | `.nvmrc`; `nvm install 22` |
-| pnpm       | see `packageManager` | `brew install pnpm`        |
-| pre-commit | recent               | `brew install pre-commit`  |
+| Needs      | Version              | How                       |
+| ---------- | -------------------- | ------------------------- |
+| Node       | 24 (`.nvmrc`)        | `nvm install 24`          |
+| pnpm       | see `packageManager` | `brew install pnpm`       |
+| pre-commit | recent               | `brew install pre-commit` |
 
 ```sh
 pnpm install
