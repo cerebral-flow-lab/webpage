@@ -45,10 +45,8 @@ To check a newer state, download the ZIP again and repeat steps 3 to 5.
 | `pnpm format`  | formats all files with Prettier                                   |
 | `pnpm verify`  | the full check; run it before every push                          |
 
-`pnpm verify` runs the type check, the tests, the format check, the build, the link check
-(no broken internal links, no WordPress addresses) and the text comparison with the live
-site. Without network, run it with `COMPARE_LIVE=skip`. An intended difference to the live
-text goes into `scripts/compare-allowlist.json`, with the reason.
+`pnpm verify` runs the type check, the tests, the format check, the build and the link check
+(no broken internal links, no WordPress addresses).
 
 ## How a change goes online
 
@@ -60,11 +58,10 @@ Three GitHub Actions workflows in `.github/workflows/`:
 - `deploy.yml` runs on every merge to `main`: it runs `pnpm verify`, publishes the build on
   GitHub Pages and then checks every published page with `scripts/check-deployed.mjs`.
 
-Until the domain moves, the site is published as a preview at
-https://cerebral-flow-lab.github.io/webpage/. The deploy workflow sets `SITE_BASE=/webpage/`
-(the path the site lives under) and `SITE_PREVIEW=true` (a `noindex` tag on every page, so
-search engines do not list the preview). To build the preview locally:
-`SITE_BASE=/webpage/ SITE_PREVIEW=true pnpm build`.
+The site is published at https://franca-schmid.com/. A build for a sub-path, as the preview
+at https://cerebral-flow-lab.github.io/webpage/ was before the switch:
+`SITE_BASE=/webpage/ SITE_PREVIEW=true pnpm build` (`SITE_PREVIEW` adds a `noindex` tag to
+every page).
 
 ## Where the content lives
 

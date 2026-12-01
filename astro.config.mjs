@@ -7,9 +7,9 @@ import rehypeExternalLinks from "./src/lib/rehype-external-links.mjs";
 // The site's real address. Pages name it as their canonical URL, also on a preview.
 const SITE = "https://franca-schmid.com";
 
-// The path the site is served under. Unset means the top of the domain. The
-// deploy workflow sets SITE_BASE=/webpage/ for the preview at
-// cerebral-flow-lab.github.io/webpage/; the switch to the domain removes it.
+// The path the site is served under. Unset means the top of the domain, as
+// published. SITE_BASE=/webpage/ builds the site for a sub-path, as the preview
+// at cerebral-flow-lab.github.io/webpage/ was before the switch.
 const BASE = process.env.SITE_BASE || "/";
 
 export default defineConfig({

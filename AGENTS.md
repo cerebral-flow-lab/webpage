@@ -12,10 +12,9 @@ Schmid's research group. It lives in the GitHub organisation
 static: Astro builds plain HTML, Tailwind styles it, GitHub Pages serves it. There is no
 server, no database, no tracking and nothing loaded from other servers at runtime.
 
-Until the move from WordPress.com is finished, the live address still serves the old
-WordPress site. The new site must keep its page addresses: `/`, `/research/`, `/team/`,
-`/publications/`, `/contact/`, `/cv/`, each with the slash at the end. Two pages are new: `/imprint/` and `/privacy/`, linked from the footer; their text
-needs the owner's approval before the switch.
+The site moved from WordPress.com and kept its page addresses: `/`, `/research/`,
+`/team/`, `/publications/`, `/contact/`, `/cv/`, each with the slash at the end. Two
+pages were added: `/imprint/` and `/privacy/`, linked from the footer.
 
 ## Rules that matter most
 
@@ -30,7 +29,7 @@ needs the owner's approval before the switch.
   old export and the whole media library. Only images that a page shows may be copied
   into the repository.
 - **Text stays as written.** Content is the owner's. Fix a typo only when the owner
-  confirms it, and record the change in `scripts/compare-allowlist.json` with the reason.
+  confirms it.
 - **Write every file yourself.** Other websites and repositories may be read for ideas,
   but nothing is copied from them.
 
@@ -80,8 +79,9 @@ New dependencies need a reason: each one adds to what a public site depends on.
 - `src/data/`: site title, menu, contact details and profile links.
 - `src/components/`, `src/layouts/`: header, footer, icons and the page frame.
 - `src/lib/`: small helpers with unit tests beside them.
-- `scripts/`: the link check, the comparison with the live site and the check of the
-  published pages after a deployment.
+- `scripts/`: the link check and the check of the published pages after a deployment.
+  `compare-live.mjs` compared the build with the WordPress site during the move; it is
+  no longer part of `pnpm verify`, as the live site is now this build.
 - `.pre-commit-config.yaml`, `scripts/git-hooks/`: the git hooks, taken from the
   starting set in ps-ops. Before a commit: secrets, credential files, home paths, file
   hygiene, no commit on `main`. On the message: no AI attribution, no emoji. Before a
@@ -89,8 +89,7 @@ New dependencies need a reason: each one adds to what a public site depends on.
 - `.github/workflows/`: `verify.yml` runs `pnpm verify`, the git hooks over every file
   and gitleaks over the full history on pull requests; `pr-description.yml` refuses AI
   attribution in a pull request description; `deploy.yml`
-  publishes `main` on GitHub Pages. Until the domain switch it builds a preview under
-  `/webpage/` with `SITE_BASE` and `SITE_PREVIEW`, which adds `noindex` to every page.
+  publishes `main` at franca-schmid.com and checks every published page.
 
 Conventions in the code:
 
@@ -105,9 +104,8 @@ Conventions in the code:
 ## Definition of done
 
 `pnpm verify` and `pnpm check:hooks` pass. `pnpm verify` runs, in order: type check, unit tests, Prettier check, build,
-link check (no broken internal link, no WordPress address, external links in a new tab)
-and the word-by-word comparison with the live site. Without network, set
-`COMPARE_LIVE=skip`.
+link check (no broken internal link, no WordPress address, external links in a new
+tab).
 
 Then, by hand:
 

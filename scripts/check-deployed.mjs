@@ -3,9 +3,9 @@
 //
 //   node scripts/check-deployed.mjs <address>
 //
-// <address> is where the site was published, such as
-// https://cerebral-flow-lab.github.io/webpage/. With SITE_PREVIEW=true, every
-// page must carry the noindex tag. GitHub Pages can take a moment to serve a
+// <address> is where the site was published, such as https://franca-schmid.com/.
+// No page may carry the noindex tag; with SITE_PREVIEW=true (a preview build),
+// every page must. GitHub Pages can take a moment to serve a
 // new deployment, so each page is tried a few times.
 import { setTimeout as sleep } from "node:timers/promises";
 
