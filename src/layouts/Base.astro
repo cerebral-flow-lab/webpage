@@ -11,9 +11,11 @@ interface Props {
   /** Page name; the browser tab shows "<title> – Franca Schmid". Leave out on the home page. */
   title?: string;
   description?: string;
+  /** The 404 page: no canonical address, and search engines are asked not to list it. */
+  notFound?: boolean;
 }
 
-const { title, description = site.tagline } = Astro.props;
+const { title, description = site.tagline, notFound = false } = Astro.props;
 const fullTitle = title
   ? `${title} – ${site.title}`
   : `${site.title} – ${site.tagline}`;
@@ -25,9 +27,11 @@ const pathWithoutBase = Astro.url.pathname.slice(
 );
 const canonical = new URL(pathWithoutBase, Astro.site);
 
-// A preview build (SITE_PREVIEW=true, set by the deploy workflow) asks search
-// engines not to list it. A robots.txt would not help: the preview lives under
-// /webpage/, and search engines read robots.txt only at the top of a domain.
+// A preview build (SITE_PREVIEW=true, see README) asks search engines not to list
+// it. A robots.txt would not help under a sub-path such as /webpage/, as search
+// engines read robots.txt only at the top of a domain. A preview build has no
+// sitemap and no share image: both would name addresses under franca-schmid.com
+// that only exist on the preview host.
 const isPreview = process.env.SITE_PREVIEW === "true";
 
 const favicon = await getImage({
@@ -58,20 +62,24 @@ const shareImageUrl = new URL(shareImage.src, Astro.url);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {isPreview && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={canonical} />
+    {(isPreview || notFound) && (
+      <meta name="robots" content="noindex, nofollow" />
+    )}
+    {!notFound && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/png" href={favicon.src} />
     <link rel="apple-touch-icon" href={touchIcon.src} />
-    <link
-      rel="sitemap"
-      href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/sitemap-index.xml`}
-    />
+    {!isPreview && (
+      <link
+        rel="sitemap"
+        href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/sitemap-index.xml`}
+      />
+    )}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.title} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={shareImageUrl} />
+    {!notFound && <meta property="og:url" content={canonical} />}
+    {!isPreview && <meta property="og:image" content={shareImageUrl} />}
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="flex min-h-screen flex-col">

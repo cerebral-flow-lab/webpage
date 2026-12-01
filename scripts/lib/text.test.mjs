@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   diffWords,
   externalLinksWithoutNewTab,
+  linksWithoutSpaceBefore,
   extractLinks,
   mainText,
   normaliseWords,
@@ -84,6 +85,25 @@ describe("extractLinks", () => {
       "/a-1.webp",
       "/a-2.webp",
     ]);
+  });
+});
+
+describe("linksWithoutSpaceBefore", () => {
+  it("finds a link glued to the word before it", () => {
+    const html = `<p>licensed under<a href="x">CC</a>, see <a href="y">here</a>, (<a href="z">z</a>)</p>`;
+    expect(linksWithoutSpaceBefore(html)).toEqual(["under"]);
+  });
+
+  it("finds a link glued to a colon", () => {
+    expect(linksWithoutSpaceBefore(`statement:<a href="x">X</a>`)).toEqual([
+      "statement:",
+    ]);
+  });
+
+  it("ignores links after a tag or a space", () => {
+    expect(
+      linksWithoutSpaceBefore(`<li><a href="x">X</a></li> <a href="y">Y</a>`),
+    ).toEqual([]);
   });
 });
 

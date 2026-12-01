@@ -142,6 +142,18 @@ export function extractLinks(html) {
   return links;
 }
 
+/**
+ * Links glued to the word before them, as in "licensed under<a": the text shows
+ * the two words run together. Returns the few characters before each such link.
+ */
+export function linksWithoutSpaceBefore(html) {
+  const found = [];
+  for (const match of html.matchAll(/([\p{L}\p{N}:,;]{1,20})<a[\s>]/gu)) {
+    found.push(match[1]);
+  }
+  return found;
+}
+
 /** External links (http or https) that do not open in a new tab. */
 export function externalLinksWithoutNewTab(html) {
   const root = parse(html);

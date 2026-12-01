@@ -28,8 +28,12 @@ repos:
       - id: trailing-whitespace
       # Work happens on a branch and reaches main through a pull request.
       # `pnpm check:hooks` and CI skip it: it guards commits, not files.
+      # Only before a commit: it checks the checked-out branch, so before a push
+      # it would refuse any branch pushed while main is checked out. Pushes to
+      # main are refused by scripts/git-hooks/pre-push-main-guard instead.
       - id: no-commit-to-branch
         args: [--branch, main]
+        stages: [pre-commit]
 
   # Known token shapes: GitHub, GCP, AWS, Slack and many more.
   # CI also runs it over the full history, which this hook cannot see.
