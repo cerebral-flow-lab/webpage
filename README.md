@@ -32,7 +32,8 @@ To check a newer state, download the ZIP again and repeat steps 3 to 5.
 
 - Node 22.12 or newer (`.nvmrc`) and pnpm (`brew install pnpm`)
 - `pnpm install`
-- `git config core.hooksPath .githooks`, so the secret scan (gitleaks) runs before each commit
+- pre-commit (`brew install pre-commit`), then `pnpm hooks`: the git hooks scan for secrets
+  before each commit and push, check commit messages and refuse pushes to `main`
 
 ## Work on the site
 
@@ -51,9 +52,11 @@ text goes into `scripts/compare-allowlist.json`, with the reason.
 
 ## How a change goes online
 
-Two GitHub Actions workflows in `.github/workflows/`:
+Three GitHub Actions workflows in `.github/workflows/`:
 
-- `verify.yml` runs `pnpm verify` on every pull request.
+- `verify.yml` runs `pnpm verify`, the git hooks over every file and gitleaks over the
+  full history on every pull request.
+- `pr-description.yml` refuses AI attribution in a pull request description.
 - `deploy.yml` runs on every merge to `main`: it runs `pnpm verify`, publishes the build on
   GitHub Pages and then checks every published page with `scripts/check-deployed.mjs`.
 

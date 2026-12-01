@@ -1,0 +1,103 @@
+# Taken from the starting set in ps-ops (templates/ps-repo), which every ps/ repo
+# shares. `pnpm hooks` installs it once per clone; `pnpm check:hooks` runs it over
+# every file, and the verify workflow runs that too.
+#
+# Most of it keeps secrets out of git: gitleaks knows the shapes of real tokens,
+# detect-secrets flags high-entropy strings, the file-name check stops credential
+# files whatever they contain, and CI scans the full history.
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # The site's photos and figures are larger; every other file stays small.
+      - id: check-added-large-files
+        args: [--maxkb=512]
+        exclude: '^src/(assets|content)/.*\.(png|jpe?g)$'
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+        # pnpm writes its lockfile as several YAML documents.
+        args: [--allow-multiple-documents]
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: trailing-whitespace
+      # Work happens on a branch and reaches main through a pull request.
+      # `pnpm check:hooks` and CI skip it: it guards commits, not files.
+      - id: no-commit-to-branch
+        args: [--branch, main]
+
+  # Known token shapes: GitHub, GCP, AWS, Slack and many more.
+  # CI also runs it over the full history, which this hook cannot see.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+        stages: [pre-commit]
+      # Every local commit not yet on a remote, so a commit made with --no-verify or
+      # before `pnpm hooks` is still caught before it leaves.
+      - id: gitleaks
+        name: gitleaks (commits about to be pushed)
+        entry: gitleaks git --redact --verbose --log-opts="--all --not --remotes"
+        always_run: true
+        pass_filenames: false
+        stages: [pre-push]
+
+  # High-entropy strings that match no known shape. Mark a deliberate one, such as
+  # a checksum, with `# pragma: allowlist secret` on its line.
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        # Package checksums in the lockfile look like secrets and are not.
+        exclude: '^pnpm-lock\.yaml$'
+
+  - repo: local
+    hooks:
+      # Credential files by name, whatever they contain: .gitignore can be edited
+      # or bypassed with `git add -f`, this cannot.
+      - id: no-credential-files
+        name: no credential files (.env, .envrc, keys, certificates)
+        language: fail
+        entry: Credential files never go into git; secrets live in the Keychain
+        files: '(^|/)(\.env(\.[^/]+)?|\.envrc|\.netrc|\.npmrc|\.pypirc|\.git-credentials|id_(rsa|dsa|ecdsa|ed25519)|[^/]+\.(pem|key|p12|pfx|keychain-db))$'
+        exclude: '(^|/)\.env\.example$'
+
+      # A service-account key is low-entropy structured JSON, so the scanners above
+      # can miss it; its shape gives it away. Never create one (gcp.md).
+      - id: no-gcp-service-account-keys
+        name: no GCP service-account keys
+        language: pygrep
+        entry: '"type"\s*:\s*"service_account"'
+        types: [json]
+
+      # An absolute home path breaks for everyone else and names a person.
+      - id: no-absolute-home-paths
+        name: no absolute home paths
+        language: pygrep
+        entry: "/(Users|home)/[A-Za-z][A-Za-z0-9._-]*/"
+        types: [text]
+
+      # Commits are authored by the person whose name is on them.
+      # pr-description.yml runs it on pull-request descriptions.
+      - id: no-agent-coauthors
+        name: no AI attribution (Co-Authored-By, Generated with)
+        language: pygrep
+        stages: [commit-msg]
+        # Line by line, no --multiline: with it `.*` runs across lines, and a human
+        # co-author followed by the word "claude" anywhere would be blocked.
+        args: [--ignore-case]
+        entry: '(co-authored-by:.*|generated (with|by) \[?)(claude|anthropic|copilot|cursor|gemini|codex|chatgpt|openai)'
+
+      # No emoji in a commit message, spelled as UTF-8 bytes since pygrep matches
+      # bytes. Arrows, check marks
+      # and prompt glyphs stay allowed.
+      - id: no-emoji-in-commit
+        name: no emoji in the commit message
+        language: pygrep
+        stages: [commit-msg]
+        entry: '\xF0\x9F[\x80-\xAB]|\xE2[\x98-\x9B]|\xE2\x9C[\x82\x85\x88\x89\x8F\x92\xA8]|\xE2\x9D[\x8C\x8E\x93-\x95\x97\xA4]|\xE2\x9E[\x95-\x97\xB0\xBF]|\xE2\xAC[\x85-\x87\x9B\x9C]|\xE2\xAD[\x90\x95]|\xE2\x8F[\xA9-\xBF]|\xE2\x8C[\x9A\x9B]|\xE2\x84\xB9|\xE2\x80\xBC|\xE2\x81\x89'

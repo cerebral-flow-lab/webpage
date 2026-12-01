@@ -1,0 +1,41 @@
+# Taken from the starting set in ps-ops. Monthly and grouped, so updates get read
+# rather than waved through. Security updates still arrive as soon as an advisory
+# is published.
+version: 2
+
+updates:
+  # Actions are pinned to commit SHAs: safe from a moved tag, blind to a fix.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Hook repositories are pinned by `rev` in .pre-commit-config.yaml.
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      hooks:
+        patterns: ["*"]
+
+  # The site's packages, pinned to exact versions in package.json.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      packages:
+        patterns: ["*"]
