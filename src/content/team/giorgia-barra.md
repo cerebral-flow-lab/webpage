@@ -1,6 +1,6 @@
 ---
 name: Giorgia Barra
-order: 7
+order: 6
 photo: ./giorgia-barra.jpg
 position: External PhD Student
 affiliation: Paris Brain Institute
