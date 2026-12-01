@@ -49,6 +49,20 @@ To check a newer state, download the ZIP again and repeat steps 3 to 5.
 site. Without network, run it with `COMPARE_LIVE=skip`. An intended difference to the live
 text goes into `scripts/compare-allowlist.json`, with the reason.
 
+## How a change goes online
+
+Two GitHub Actions workflows in `.github/workflows/`:
+
+- `verify.yml` runs `pnpm verify` on every pull request.
+- `deploy.yml` runs on every merge to `main`: it runs `pnpm verify`, publishes the build on
+  GitHub Pages and then checks every published page with `scripts/check-deployed.mjs`.
+
+Until the domain moves, the site is published as a preview at
+https://cerebral-flow-lab.github.io/webpage/. The deploy workflow sets `SITE_BASE=/webpage/`
+(the path the site lives under) and `SITE_PREVIEW=true` (a `noindex` tag on every page, so
+search engines do not list the preview). To build the preview locally:
+`SITE_BASE=/webpage/ SITE_PREVIEW=true pnpm build`.
+
 ## Where the content lives
 
 | Page             | File                                                 | Typical change                                               |

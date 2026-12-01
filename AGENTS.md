@@ -77,7 +77,11 @@ New dependencies need a reason: each one adds to what a public site depends on.
 - `src/data/`: site title, menu, contact details and profile links.
 - `src/components/`, `src/layouts/`: header, footer, icons and the page frame.
 - `src/lib/`: small helpers with unit tests beside them.
-- `scripts/`: the link check and the comparison with the live site.
+- `scripts/`: the link check, the comparison with the live site and the check of the
+  published pages after a deployment.
+- `.github/workflows/`: `verify.yml` runs `pnpm verify` on pull requests; `deploy.yml`
+  publishes `main` on GitHub Pages. Until the domain switch it builds a preview under
+  `/webpage/` with `SITE_BASE` and `SITE_PREVIEW`, which adds `noindex` to every page.
 
 Conventions in the code:
 
