@@ -1,11 +1,30 @@
 # Publications, newest year first. Entries keep the order of this file.
 # Fields: id, year, title, authors; optional note (after the title),
 # status (after the authors), venue, doi (shown), url (link when not doi.org).
+- id: stievano-2026
+  year: 2026
+  title: Mass Transfer Formulations Shape Oxygen Transport and Tissue Oxygenation in Microvascular Networks.
+  authors: G Stievano, D Campbell-Pitt, G Barra, T Koch, F Schmid
+  venue: bioRxiv
+  doi: 10.64898/2026.11.19.767880
+- id: farina-2026
+  year: 2026
+  title: Graph-Based Classification of Penetrating Cortical Arteries and Veins in Whole-Mouse Vasculature Datasets.
+  authors: S Farina, L Greco, G Barra, M Boyer, N Renier, F Schmid
+  venue: bioRxiv
+  doi: 10.64898/2026.10.15.758745
+- id: lambride-2026
+  year: 2026
+  title: Loss of Cerebral Autoregulation After Stroke Drives Abnormal Perfusion Patterns.
+  authors: C Lambride, M El Amki, S Wegener, F Schmid
+  venue: PNAS
+  doi: 10.1073/pnas.2534566123
 - id: malescot-2026
   year: 2026
   title: Modality-specific neurovascular coupling via layer-segregated arteriole networks.
   authors: A Malescot, MR Malheiros-Lima, L Zana, MC Bennett, E Martineau, F Schmid, RL Rungta
-  status: (accepted in Science)
+  venue: Science
+  doi: 10.1126/science.aeb5077
 - id: schmid-2026-pnas
   year: 2026
   title: "The way of life: The network challenge of blood flow in the brain (Commentary)."
@@ -15,24 +34,16 @@
   url: https://www.pnas.org/doi/10.1073/pnas.2537961123
 - id: mironova-2026
   year: 2026
-  title: "Blood Pressure Regulates Functional Coupling of L-Type Ca<sup>2+</sup> Channels: Reimaging the Foundation of Cerebral Blood Flow Control."
+  title: Blood Pressure Tunes the Functional Coupling of Cerebrovascular CaV1.2 Channels.
   authors: GY Mironova, M MA Baudel, C Lambride, SR Kharche, DA Steven, J Lau, KW MacDougall, M Boulton, F Schmid, MF Navedo, DG Welsh
-  venue: bioRxiv
-  doi: 10.64898/2026.03.02.708544v1
-  url: https://www.biorxiv.org/content/10.64898/2026.03.02.708544v1
+  venue: Hypertension
+  doi: 10.1161/HYPERTENSIONAHA.126.27574
 - id: hennel-2026
   year: 2026
   title: Evaluation of the diffusion time dependence of the IVIM effect based on realistic capillary flow simulations.
   authors: F Hennel, MF Lopez, F Schmid
   venue: MAGMA
   doi: 10.1007/s10334-026-01382-3
-- id: lambride-2025
-  year: 2025
-  title: Loss of Cerebral Autoregulation After Stroke Drives Abnormal Perfusion Patterns.
-  authors: C Lambride, M El Amki, S Wegener, F Schmid
-  venue: bioRxiv 2025
-  doi: 10.1101/2025.10.03.680208
-  url: https://www.biorxiv.org/content/10.1101/2025.10.03.680208v1
 - id: stamenkovic-2025
   year: 2025
   title: Impaired capillary-venous drainage contributes to gliosis and demyelination in white matter during aging.

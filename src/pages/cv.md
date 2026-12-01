@@ -33,7 +33,7 @@ University of Stuttgart, Germany
 
 ### 07/2022 – present
 
-**Senior Research Assistant | SNF Ambizione Fellow**\
+**Group Leader | SNF Ambizione Fellow**\
 ARTORG Center for Biomedical Engineering Research, University of Bern, Switzerland
 
 ### 03/2023 – 06/2023
