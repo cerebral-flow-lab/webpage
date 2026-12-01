@@ -28,6 +28,26 @@
       "kind": "added",
       "text": "Wegener",
       "why": "Typo on the live site; the name is Susanne Wegener (confirmed 2026-11-29)."
+    },
+    {
+      "kind": "missing",
+      "text": "07 2024 12 2024 snf ambizione fellow university of bern switzerland 4 year research project salaries and project funds chf 918 480 title energy supply in whole brain microvascular networks in health and disease quantifying the relevance of small scale disturbances",
+      "why": "Funding dates of Ambizione and Hartmann Müller were swapped on the live site; Ambizione ends 06/2027; funding ordered by end date (confirmed by Franca Schmid 2026-12-01)."
+    },
+    {
+      "kind": "added",
+      "text": "07 2022 06 2027 snf ambizione fellow university of bern switzerland 4 year research project salaries and project funds chf 918 480 title energy supply in whole brain microvascular networks in health and disease quantifying the relevance of small scale disturbances",
+      "why": "Funding dates of Ambizione and Hartmann Müller were swapped on the live site; Ambizione ends 06/2027; funding ordered by end date (confirmed by Franca Schmid 2026-12-01)."
+    },
+    {
+      "kind": "missing",
+      "text": "2022 06 2026",
+      "why": "Funding dates of Ambizione and Hartmann Müller were swapped on the live site; Ambizione ends 06/2027; funding ordered by end date (confirmed by Franca Schmid 2026-12-01)."
+    },
+    {
+      "kind": "added",
+      "text": "2024 12 2024",
+      "why": "Funding dates of Ambizione and Hartmann Müller were swapped on the live site; Ambizione ends 06/2027; funding ordered by end date (confirmed by Franca Schmid 2026-12-01)."
     }
   ]
 }

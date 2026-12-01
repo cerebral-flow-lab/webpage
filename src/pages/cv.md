@@ -63,24 +63,24 @@ Chair: Prof. Patrick Jenny, Institute of Fluid Dynamics, ETH Zurich, Switzerland
 
 ## Acquired funding
 
+### 07/2022 – 06/2027
+
+**SNF Ambizione Fellow**, University of Bern, Switzerland\
+4-year research project. Salaries and project funds (CHF 918’480)\
+Title: _Energy supply in whole brain microvascular networks in health and disease – quantifying the relevance of small-scale disturbances._
+
 ### 02/2025 – 01/2027
 
 **Fondation Pierre Mercier pour la Science**, Switzerland\
 2-year research project. Salaries and project funds (CHF 240’000)\
 Title: Vascular mural cells: key players for the brain’s energy supply – in silico approaches to quantify their regulatory relevance in health and disease.
 
-### 07/2022 – 06/2026
+### 07/2024 – 12/2024
 
 **Hartmann Müller – Stiftung**, University of Zurich, Switzerland\
 0.5-year research project. Salaries (CHF 30’300)\
 Title: _Leptomeningeal collaterals during stroke – quantitative insights from blood flow modeling in whole brain vascular networks._\
 Joint application with Prof. Susanne Wegener, University Hospital Zurich, Switzerland
-
-### 07/2024 – 12/2024
-
-**SNF Ambizione Fellow**, University of Bern, Switzerland\
-4-year research project. Salaries and project funds (CHF 918’480)\
-Title: _Energy supply in whole brain microvascular networks in health and disease – quantifying the relevance of small-scale disturbances._
 
 ### 08/2019 – 08/2020
 
