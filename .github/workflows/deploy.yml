@@ -1,12 +1,8 @@
-# Builds the site from main, publishes it on GitHub Pages and then checks the
-# published pages.
+# Builds the site from main, publishes it on GitHub Pages at franca-schmid.com
+# and then checks the published pages.
 #
-# Until the domain switch, the site is a preview at
-# https://cerebral-flow-lab.github.io/webpage/: SITE_BASE puts it under
-# /webpage/ and SITE_PREVIEW hides it from search engines. The switch to
-# franca-schmid.com removes both lines.
-#
-# Needs Settings -> Pages -> Source: GitHub Actions.
+# Needs Settings -> Pages -> Source: GitHub Actions, and franca-schmid.com as
+# the custom domain.
 name: deploy
 
 on:
@@ -21,10 +17,6 @@ permissions:
 concurrency:
   group: pages
   cancel-in-progress: false
-
-env:
-  SITE_BASE: /webpage/
-  SITE_PREVIEW: "true"
 
 jobs:
   build:
@@ -45,7 +37,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # The full gate again, on the build that is published (with its base path).
+      # The full gate again, on the build that is published.
       - run: pnpm verify
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
@@ -77,7 +69,7 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      # Every page answers at the published address, and carries noindex.
+      # Every page answers at the published address, without noindex.
       - run: node scripts/check-deployed.mjs "$PAGE_URL"
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
