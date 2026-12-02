@@ -83,10 +83,10 @@ New dependencies need a reason: each one adds to what a public site depends on.
   `diagrams.mjs`, which draws the README's SVGs into `docs/assets/`.
   `compare-live.mjs` compared the build with the WordPress site during the move; it is
   no longer part of `pnpm verify`, as the live site is now this build.
-- `.pre-commit-config.yaml`, `scripts/git-hooks/`: the git hooks, taken from a
-  shared starting set. Before a commit: secrets, credential files, home paths, file
-  hygiene, no commit on `main`. On the message: no AI attribution, no emoji. Before a
-  push: gitleaks over the unpushed commits, and no push to `main`.
+- `.pre-commit-config.yaml`, `scripts/git-hooks/`: the git hooks. Before a
+  commit: secrets, credential files, home paths, file hygiene, no commit on `main`. On
+  the message: no AI attribution, no emoji. Before a push: gitleaks over the unpushed
+  commits, and no push to `main`.
 - `.github/workflows/`: `verify.yml` runs `pnpm verify`, the git hooks over every file
   and gitleaks over the full history on pull requests; `pr-description.yml` refuses AI
   attribution in a pull request description; `deploy.yml`

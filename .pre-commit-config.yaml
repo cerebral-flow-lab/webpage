@@ -1,6 +1,5 @@
-# Taken from a shared starting set of git hooks. `pnpm hooks` installs it once per
-# clone; `pnpm check:hooks` runs it over every file, and the verify workflow runs
-# that too.
+# `pnpm hooks` installs the git hooks once per clone; `pnpm check:hooks` runs them
+# over every file, and the verify workflow runs that too.
 #
 # Most of it keeps secrets out of git: gitleaks knows the shapes of real tokens,
 # detect-secrets flags high-entropy strings, the file-name check stops credential
