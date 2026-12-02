@@ -1,9 +1,8 @@
 // Draws the README banner and diagrams as SVG, one file per colour mode, into
 // docs/assets/. GitHub shows an SVG through <img>, where CSS variables do not
-// reach, so each mode gets its own file with the colours written out. The style
-// follows the HTML page design of ps-ops: one coloured block per step with a
-// numbered uppercase title, monospace lines inside, one arrow between blocks and
-// a grey bar for what holds everywhere.
+// reach, so each mode gets its own file with the colours written out. The style:
+// one coloured block per step with a numbered uppercase title, monospace lines
+// inside, one arrow between blocks and a grey bar for what holds everywhere.
 //
 //   node scripts/diagrams.mjs        writes docs/assets/*.svg
 //

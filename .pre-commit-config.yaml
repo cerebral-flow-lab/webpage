@@ -1,6 +1,6 @@
-# Taken from the starting set in ps-ops (templates/ps-repo), which every ps/ repo
-# shares. `pnpm hooks` installs it once per clone; `pnpm check:hooks` runs it over
-# every file, and the verify workflow runs that too.
+# Taken from a shared starting set of git hooks. `pnpm hooks` installs it once per
+# clone; `pnpm check:hooks` runs it over every file, and the verify workflow runs
+# that too.
 #
 # Most of it keeps secrets out of git: gitleaks knows the shapes of real tokens,
 # detect-secrets flags high-entropy strings, the file-name check stops credential

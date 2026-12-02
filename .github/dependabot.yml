@@ -1,4 +1,4 @@
-# Taken from the starting set in ps-ops. Monthly and grouped, so updates get read
+# Taken from a shared starting set. Monthly and grouped, so updates get read
 # rather than waved through. Security updates still arrive as soon as an advisory
 # is published.
 version: 2
